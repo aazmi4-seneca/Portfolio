@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - Portfolio CMS</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body class="admin-body">
+  <header class="admin-header">
+    <div class="container">
+      <h2 style="font-size:1.2rem;">📊 Portfolio CMS</h2>
+      <div class="admin-nav">
+        <a class="active" data-section="profile">Profile</a>
+        <a data-section="projects">Projects</a>
+        <a data-section="skills">Skills</a>
+        <a data-section="experience">Experience</a>
+        <a data-section="education">Education</a>
+        <a data-section="testimonials">Testimonials</a>
+        <a class="admin-logout" id="logoutBtn">Logout</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="admin-dashboard">
+    <div class="container">
+
+      <!-- TOAST -->
+      <div class="admin-toast" id="adminToast"></div>
+
+      <!-- PROFILE -->
+      <div class="admin-section active" id="section-profile">
+        <h2>Profile Settings</h2>
+        <div class="admin-form" id="profileForm">
+          <h3>Edit Profile</h3>
+          <div class="form-group">
+            <label>Site Title</label>
+            <input type="text" id="edit-siteTitle" placeholder="Site Title">
+          </div>
+          <div class="form-group">
+            <label>Site Description</label>
+            <textarea id="edit-siteDesc" placeholder="Site Description"></textarea>
+          </div>
+          <div class="form-group">
+            <label>Your Name</label>
+            <input type="text" id="edit-heroName" placeholder="Your Name">
+          </div>
+          <div class="form-group">
+            <label>Tagline</label>
+            <input type="text" id="edit-heroTagline" placeholder="Tagline">
+          </div>
+          <div class="form-group">
+            <label>Bio</label>
+            <textarea id="edit-heroBio" placeholder="Bio"></textarea>
+          </div>
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" id="edit-contactEmail" placeholder="Email">
+          </div>
+          <div class="form-group">
+            <label>About Content</label>
+            <textarea id="edit-aboutContent" placeholder="About Content"></textarea>
+          </div>
+          <button class="btn btn-primary" onclick="saveProfile()">Save Profile</button>
+        </div>
+      </div>
+
+      <!-- PROJECTS -->
+      <div class="admin-section" id="section-projects">
+        <h2>Manage Projects</h2>
+        <button class="btn btn-primary btn-sm" onclick="showAddProject()">+ Add Project</button>
+        <div class="admin-form" id="projectForm" style="display:none;">
+          <h3 id="projectFormTitle">Add Project</h3>
+          <input type="hidden" id="edit-projectId">
+          <div class="form-group">
+            <label>Title</label>
+            <input type="text" id="edit-projectTitle" placeholder="Project Title">
+          </div>
+          <div class="form-group">
+            <label>Description</label>
+            <textarea id="edit-projectDesc" placeholder="Description"></textarea>
+          </div>
+          <div class="form-group">
+            <label>Technologies (comma separated)</label>
+            <input type="text" id="edit-projectTech" placeholder="React, Node.js, MongoDB">
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Category</label>
+              <select id="edit-projectCategory">
+                <option value="fullstack">Full Stack</option>
+                <option value="frontend">Frontend</option>
+                <option value="backend">Backend</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Live URL</label>
+              <input type="url" id="edit-projectLive" placeholder="https://">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Repository URL</label>
+            <input type="url" id="edit-projectRepo" placeholder="https://">
+          </div>
+          <button class="btn btn-primary" onclick="saveProject()">Save Project</button>
+          <button class="btn btn-outline" onclick="cancelProjectForm()" style="margin-left:10px;">Cancel</button>
+        </div>
+        <table class="admin-table" style="margin-top:20px;">
+          <thead><tr><th>Title</th><th>Category</th><th>Actions</th></tr></thead>
+          <tbody id="projectsTableBody"></tbody>
+        </table>
+      </div>
+
+      <!-- SKILLS -->
+      <div class="admin-section" id="section-skills">
+        <h2>Manage Skills</h2>
+        <div class="admin-form" id="skillForm">
+          <h3>Add Skill</h3>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Skill Name</label>
+              <input type="text" id="edit-skillName" placeholder="Skill Name">
+            </div>
+            <div class="form-group">
+              <label>Level (0-100)</label>
+              <input type="number" id="edit-skillLevel" min="0" max="100" placeholder="95">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Category</label>
+            <select id="edit-skillCategory">
+              <option value="Frontend">Frontend</option>
+              <option value="Backend">Backend</option>
+              <option value="DevOps">DevOps</option>
+              <option value="Tools">Tools</option>
+              <option value="Design">Design</option>
+            </select>
+          </div>
+          <button class="btn btn-primary" onclick="saveSkill()">Add Skill</button>
+        </div>
+        <table class="admin-table" style="margin-top:20px;">
+          <thead><tr><th>Skill</th><th>Level</th><th>Category</th><th>Actions</th></tr></thead>
+          <tbody id="skillsTableBody"></tbody>
+        </table>
+      </div>
+
+      <!-- EXPERIENCE -->
+      <div class="admin-section" id="section-experience">
+        <h2>Manage Experience</h2>
+        <div class="admin-form" id="expForm">
+          <h3>Add Experience</h3>
+          <input type="hidden" id="edit-expId">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Company</label>
+              <input type="text" id="edit-expCompany" placeholder="Company Name">
+            </div>
+            <div class="form-group">
+              <label>Position</label>
+              <input type="text" id="edit-expPosition" placeholder="Position">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Start Date</label>
+              <input type="text" id="edit-expStart" placeholder="Jan 2023">
+            </div>
+            <div class="form-group">
+              <label>End Date</label>
+              <input type="text" id="edit-expEnd" placeholder="Present">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Description</label>
+            <textarea id="edit-expDesc" placeholder="Description"></textarea>
+          </div>
+          <div class="form-group">
+            <label>Highlights (one per line)</label>
+            <textarea id="edit-expHighlights" placeholder="Led migration..." style="min-height:80px;"></textarea>
+          </div>
+          <button class="btn btn-primary" onclick="saveExperience()">Save</button>
+        </div>
+        <table class="admin-table" style="margin-top:20px;">
+          <thead><tr><th>Company</th><th>Position</th><th>Actions</th></tr></thead>
+          <tbody id="expTableBody"></tbody>
+        </table>
+      </div>
+
+      <!-- EDUCATION -->
+      <div class="admin-section" id="section-education">
+        <h2>Manage Education</h2>
+        <div class="admin-form" id="eduForm">
+          <h3>Add Education</h3>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Institution</label>
+              <input type="text" id="edit-eduInstitution" placeholder="University">
+            </div>
+            <div class="form-group">
+              <label>Degree</label>
+              <input type="text" id="edit-eduDegree" placeholder="B.S. Computer Science">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Start Date</label>
+              <input type="text" id="edit-eduStart" placeholder="Sep 2015">
+            </div>
+            <div class="form-group">
+              <label>End Date</label>
+              <input type="text" id="edit-eduEnd" placeholder="Jun 2019">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>GPA</label>
+            <input type="text" id="edit-eduGpa" placeholder="3.8">
+          </div>
+          <button class="btn btn-primary" onclick="saveEducation()">Save</button>
+        </div>
+        <table class="admin-table" style="margin-top:20px;">
+          <thead><tr><th>Institution</th><th>Degree</th><th>Actions</th></tr></thead>
+          <tbody id="eduTableBody"></tbody>
+        </table>
+      </div>
+
+      <!-- TESTIMONIALS -->
+      <div class="admin-section" id="section-testimonials">
+        <h2>Manage Testimonials</h2>
+        <div class="admin-form" id="testForm">
+          <h3>Add Testimonial</h3>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Name</label>
+              <input type="text" id="edit-testName" placeholder="Name">
+            </div>
+            <div class="form-group">
+              <label>Role</label>
+              <input type="text" id="edit-testRole" placeholder="CEO, Company">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Testimonial Text</label>
+            <textarea id="edit-testText" placeholder="Testimonial..."></textarea>
+          </div>
+          <button class="btn btn-primary" onclick="saveTestimonial()">Save</button>
+        </div>
+        <table class="admin-table" style="margin-top:20px;">
+          <thead><tr><th>Name</th><th>Role</th><th>Actions</th></tr></thead>
+          <tbody id="testTableBody"></tbody>
+        </table>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="../assets/js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resume - John Doe | Full-Stack Developer</title>
+  <meta name="description" content="Professional resume of John Doe, Full-Stack Developer with 5+ years of experience in JavaScript, React, and Node.js.">
+  <meta name="robots" content="index, follow">
+
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="Resume - John Doe | Full-Stack Developer">
+  <meta property="og:description" content="Professional resume of John Doe, Full-Stack Developer.">
+
+  <link rel="canonical" href="https://yourdomain.com/resume.html">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📄</text></svg>">
+</head>
+<body>
+
+  <nav class="navbar" role="navigation" aria-label="Main navigation">
+    <div class="container">
+      <a href="/" class="logo" aria-label="Home">JD<span>.</span></a>
+      <div class="nav-links" id="navLinks">
+        <a href="index.html">← Back to Portfolio</a>
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">🌙</button>
+      </div>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <section class="resume" aria-label="Resume">
+    <div class="container">
+      <div class="resume-header animate-on-scroll" id="resumeHeader">
+        <h1 class="resume-name" id="resumeName">John Doe</h1>
+        <p class="resume-title-text" id="resumeTitle">Full-Stack Developer</p>
+        <div class="resume-contact-info" id="resumeContact">
+          <span>✉ john@example.com</span>
+          <span>📞 +1 (555) 123-4567</span>
+          <span>📍 San Francisco, CA</span>
+          <span>🌐 yourdomain.com</span>
+        </div>
+      </div>
+
+      <!-- Summary -->
+      <div class="resume-section animate-on-scroll" id="resumeSummary">
+        <h2 class="resume-section-title">Professional Summary</h2>
+        <p style="color:var(--text-light);line-height:1.8;">Results-driven Full-Stack Developer with 5+ years of experience building scalable web applications. Proficient in JavaScript, React, Node.js, and cloud technologies. Passionate about clean code, user experience, and continuous learning.</p>
+      </div>
+
+      <!-- Experience -->
+      <div class="resume-section animate-on-scroll">
+        <h2 class="resume-section-title">Experience</h2>
+        <div class="timeline" id="experienceTimeline"></div>
+      </div>
+
+      <!-- Education & Certifications -->
+      <div class="resume-two-col">
+        <div class="resume-section animate-on-scroll">
+          <h2 class="resume-section-title">Education</h2>
+          <div class="timeline" id="educationTimeline"></div>
+        </div>
+        <div class="resume-section animate-on-scroll">
+          <h2 class="resume-section-title">Certifications</h2>
+          <div class="timeline" id="certTimeline"></div>
+        </div>
+      </div>
+
+      <!-- Skills & Languages -->
+      <div class="resume-two-col">
+        <div class="resume-section animate-on-scroll">
+          <h2 class="resume-section-title">Languages</h2>
+          <div class="skills-list" id="languageList"></div>
+        </div>
+        <div class="resume-section animate-on-scroll">
+          <h2 class="resume-section-title">Interests</h2>
+          <div class="skills-list" id="interestList"></div>
+        </div>
+      </div>
+
+      <div class="resume-actions animate-on-scroll">
+        <button class="btn btn-primary" onclick="window.print()">🖨 Print Resume</button>
+        <a href="index.html" class="btn btn-outline">← Back to Portfolio</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <p class="footer-text">&copy; 2026 John Doe. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

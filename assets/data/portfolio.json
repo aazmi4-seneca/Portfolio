@@ -1,0 +1,148 @@
+{
+  "site": {
+    "title": "Your Name | Portfolio",
+    "description": "Full-Stack Developer & Designer building modern web experiences",
+    "author": "Your Name",
+    "url": "https://yourdomain.com",
+    "theme": {
+      "primary": "#6c63ff",
+      "secondary": "#f50057",
+      "darkBg": "#0a0a1a",
+      "lightBg": "#f8f9fc"
+    }
+  },
+  "hero": {
+    "greeting": "Hello, I'm",
+    "name": "John Doe",
+    "tagline": "Full-Stack Developer & UI/UX Designer",
+    "bio": "I build accessible, performant web applications with modern technologies. Passionate about creating seamless user experiences.",
+    "cta": {
+      "primary": { "text": "View My Work", "link": "#projects" },
+      "secondary": { "text": "Download Resume", "link": "/resume" }
+    },
+    "social": [
+      { "platform": "GitHub", "url": "https://github.com/yourusername", "icon": "github" },
+      { "platform": "LinkedIn", "url": "https://linkedin.com/in/yourusername", "icon": "linkedin" },
+      { "platform": "Twitter", "url": "https://twitter.com/yourusername", "icon": "twitter" }
+    ]
+  },
+  "about": {
+    "title": "About Me",
+    "content": "I'm a full-stack developer with 5+ years of experience building web applications. I specialize in JavaScript, React, Node.js, and cloud architecture. I love turning complex problems into simple, beautiful, and intuitive solutions.",
+    "stats": [
+      { "value": "5+", "label": "Years Experience" },
+      { "value": "50+", "label": "Projects Completed" },
+      { "value": "30+", "label": "Happy Clients" },
+      { "value": "10+", "label": "Technologies" }
+    ]
+  },
+  "skills": [
+    { "name": "JavaScript", "level": 95, "category": "Frontend" },
+    { "name": "React", "level": 90, "category": "Frontend" },
+    { "name": "TypeScript", "level": 85, "category": "Frontend" },
+    { "name": "HTML/CSS", "level": 95, "category": "Frontend" },
+    { "name": "Node.js", "level": 88, "category": "Backend" },
+    { "name": "Python", "level": 80, "category": "Backend" },
+    { "name": "PostgreSQL", "level": 82, "category": "Backend" },
+    { "name": "MongoDB", "level": 78, "category": "Backend" },
+    { "name": "Docker", "level": 75, "category": "DevOps" },
+    { "name": "AWS", "level": 70, "category": "DevOps" },
+    { "name": "Git", "level": 90, "category": "Tools" },
+    { "name": "Figma", "level": 72, "category": "Design" }
+  ],
+  "projects": [
+    {
+      "id": 1,
+      "title": "E-Commerce Platform",
+      "description": "A full-featured online store with real-time inventory, payment processing, and admin dashboard.",
+      "tech": ["React", "Node.js", "MongoDB", "Stripe"],
+      "image": "ecommerce.jpg",
+      "liveUrl": "https://example.com",
+      "repoUrl": "https://github.com/yourusername/ecommerce",
+      "category": "fullstack",
+      "featured": true
+    },
+    {
+      "id": 2,
+      "title": "Task Management App",
+      "description": "Collaborative project management tool with Kanban boards, real-time updates, and team chat.",
+      "tech": ["Next.js", "Firebase", "Tailwind CSS"],
+      "image": "taskmanager.jpg",
+      "liveUrl": "https://example.com",
+      "repoUrl": "https://github.com/yourusername/taskmanager",
+      "category": "frontend",
+      "featured": true
+    },
+    {
+      "id": 3,
+      "title": "AI Content Generator",
+      "description": "SaaS platform leveraging GPT models for automated content creation with analytics dashboard.",
+      "tech": ["Python", "FastAPI", "React", "OpenAI"],
+      "image": "aicontent.jpg",
+      "liveUrl": "https://example.com",
+      "repoUrl": "https://github.com/yourusername/aicontent",
+      "category": "fullstack",
+      "featured": false
+    },
+    {
+      "id": 4,
+      "title": "Weather Dashboard",
+      "description": "Real-time weather visualization with 7-day forecasts, maps, and severe weather alerts.",
+      "tech": ["JavaScript", "Chart.js", "OpenWeather API"],
+      "image": "weather.jpg",
+      "liveUrl": "https://example.com",
+      "repoUrl": "https://github.com/yourusername/weather",
+      "category": "frontend",
+      "featured": false
+    },
+    {
+      "id": 5,
+      "title": "API Gateway Service",
+      "description": "Microservices API gateway with rate limiting, authentication, and request routing.",
+      "tech": ["Go", "Docker", "Redis", "gRPC"],
+      "image": "apigateway.jpg",
+      "liveUrl": "https://example.com",
+      "repoUrl": "https://github.com/yourusername/apigateway",
+      "category": "backend",
+      "featured": false
+    },
+    {
+      "id": 6,
+      "title": "Portfolio CMS",
+      "description": "Headless CMS for portfolio management with drag-and-drop interface and Markdown support.",
+      "tech": ["Vue.js", "Express", "PostgreSQL"],
+      "image": "portfolio.jpg",
+      "liveUrl": "https://example.com",
+      "repoUrl": "https://github.com/yourusername/portfolio-cms",
+      "category": "fullstack",
+      "featured": false
+    }
+  ],
+  "testimonials": [
+    {
+      "name": "Sarah Johnson",
+      "role": "CEO, TechStart Inc.",
+      "text": "John delivered our project ahead of schedule and exceeded expectations. His attention to detail and problem-solving skills are outstanding.",
+      "avatar": ""
+    },
+    {
+      "name": "Mike Chen",
+      "role": "CTO, WebFlow Studios",
+      "text": "Working with John was a pleasure. He brought innovative ideas to the table and implemented them flawlessly.",
+      "avatar": ""
+    },
+    {
+      "name": "Emily Rodriguez",
+      "role": "Product Manager, CloudScale",
+      "text": "John has a rare combination of technical expertise and design sensibility. He truly understands the full stack.",
+      "avatar": ""
+    }
+  ],
+  "contact": {
+    "title": "Get In Touch",
+    "subtitle": "Have a project in mind? Let's work together.",
+    "email": "hello@yourdomain.com",
+    "phone": "+1 (555) 123-4567",
+    "location": "San Francisco, CA"
+  }
+}
